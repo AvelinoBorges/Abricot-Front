@@ -1,392 +1,1153 @@
-# Abricot - Plateforme de Gestion de Projets
+# Abricot - Plateforme de Gestion de Projets# Abricot - Plateforme de Gestion de Projets
 
-Une application web moderne de gestion de projets et de tâches permettant aux équipes de collaborer efficacement. Développée avec Next.js 14, TypeScript et une architecture moderne basée sur React.
 
-## Table des Matières
 
-- [Description](#description)
-- [Fonctionnalités](#fonctionnalités)
-- [Technologies Utilisées](#technologies-utilisées)
-- [Structure du Projet](#structure-du-projet)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Utilisation](#utilisation)
-- [Sécurité](#sécurité)
-- [Architecture](#architecture)
-- [Routes API](#routes-api)
-- [Développement](#développement)
-- [Licence](#licence)
+Une application web moderne de gestion de projets et de tâches permettant aux équipes de collaborer efficacement. Développée avec Next.js 14, TypeScript et une architecture moderne basée sur React.Une application web moderne de gestion de projets et de tâches permettant aux équipes de collaborer efficacement. Développée avec Next.js 14, TypeScript et une architecture moderne basée sur React.
 
-## Description
 
-Abricot est une plateforme complète de gestion de projets qui permet aux équipes de collaborer, d'organiser les tâches, de suivre les progrès et de générer des rapports. Avec une interface intuitive et des fonctionnalités avancées d'IA, Abricot simplifie le flux de travail de projets de toute taille.
 
-### Objectifs du Projet
+## Table des Matières## Table des Matières
 
-- Faciliter la collaboration entre les membres d'équipe
-- Offrir une interface intuitive et moderne
-- Garantir la sécurité des données des utilisateurs
-- Améliorer la productivité avec des outils intelligents
 
-## Fonctionnalités
 
-### Actuellement Implémentées
+- [Description](#description)- [Description](#description)
 
-**1. Authentification et Gestion des Utilisateurs**
-- Inscription et connexion avec email et mot de passe
-- Modification du profil utilisateur (nom, email, mot de passe)
-- Système de rôles dynamiques par projet :
-  - Administrateur de projet : droits complets (édition projet, gestion complète des tâches)
-  - Contributeur : création et suppression de tâches uniquement
-  - Contrôle d'accès strict aux projets
+- [Fonctionnalités](#fonctionnalités)- [Fonctionnalités](#fonctionnalités)
 
-**2. Gestion des Projets**
-- Création de nouveaux projets avec nom, description et contributeurs
-- Attribution automatique du rôle d'administrateur au créateur
-- Vue d'ensemble des projets (propriétaire ou contributeur)
-- Modification et suppression de projets (administrateurs uniquement)
-- Gestion des contributeurs (ajout/retrait)
-- Liste des membres et leur rôle dans chaque projet
+- [Technologies Utilisées](#technologies-utilisées)- [Technologies Utilisées](#technologies-utilisées)
 
-**3. Gestion des Tâches**
-- Création de tâches complètes :
-  - Titre et description
-  - Date d'échéance
-  - Statut (À faire, En cours, Terminée)
-- Assignation de tâches à un ou plusieurs utilisateurs
-- Édition et suppression de tâches (selon les permissions)
-- Système de commentaires pour la collaboration
-- Suivi du statut des tâches en temps réel
+- [Structure du Projet](#structure-du-projet)- [Structure du Projet](#structure-du-projet)
 
-**4. Génération Automatique de Tâches par IA**
-- Interface de saisie de prompt textuel libre
-- Analyse IA pour générer des tâches pertinentes
-- Affichage de la liste de tâches générée
-- Possibilité de modifier, ajouter ou supprimer avant intégration
-- Association automatique des tâches au projet actif
-- Suggestions intelligentes basées sur le contexte
+- [Installation](#installation)- [Installation](#installation)
 
-**5. Tableau de Bord et Vues**
-- **Tableau de bord personnel avec 3 vues** :
-  1. Vue liste des tâches assignées (triées par urgence/échéance)
-  2. Vue Kanban des tâches du mois par statut (À faire, En cours, Terminée)
-  3. Vue liste des projets avec tâches assignées (triés par urgence)
-- **Vue projet** : Liste détaillée de toutes les tâches d'un projet
-- **Statistiques en temps réel** : Métriques et indicateurs de progression
-- Interface responsive et intuitive
+- [Configuration](#configuration)- [Configuration](#configuration)
 
-**6. Fonctionnalités Additionnelles**
-- Notifications visuelles (toast) pour les actions utilisateur
-- Gestion sécurisée des sessions et authentification
-- Protection des routes basée sur les rôles
-- Interface moderne et responsive (desktop, tablette, mobile)
-- Thème cohérent avec Tailwind CSS
+- [Utilisation](#utilisation)- [Utilisation](#utilisation)
 
-### En Développement
+- [Sécurité](#sécurité)- [Sécurité](#sécurité)
 
-**Recherche et Filtrage Avancés** (Optionnel)
-- Recherche globale de projets et tâches
-- Filtres multiples :
+- [Architecture](#architecture)- [Architecture](#architecture)
+
+- [Routes API](#routes-api)- [Routes API](#routes-api)
+
+- [Développement](#développement)- [Développement](#développement)
+
+- [Licence](#licence)- [Licence](#licence)
+
+
+
+## Description## Description
+
+
+
+Abricot est une plateforme complète de gestion de projets qui permet aux équipes de collaborer, d'organiser les tâches, de suivre les progrès et de générer des rapports. Avec une interface intuitive et des fonctionnalités avancées d'IA, Abricot simplifie le flux de travail de projets de toute taille.Abricot est une plateforme complète de gestion de projets qui permet aux équipes de collaborer, d'organiser les tâches, de suivre les progrès et de générer des rapports. Avec une interface intuitive et des fonctionnalités avancées d'IA, Abricot simplifie le flux de travail de projets de toute taille.
+
+
+
+### Objectifs du Projet### Objectifs du Projet
+
+
+
+- Faciliter la collaboration entre les membres d'équipe- Faciliter la collaboration entre les membres d'équipe
+
+- Offrir une interface intuitive et moderne- Offrir une interface intuitive et moderne
+
+- Garantir la sécurité des données des utilisateurs- Garantir la sécurité des données des utilisateurs
+
+- Améliorer la productivité avec des outils intelligents- Améliorer la productivité avec des outils intelligents
+
+
+
+## Fonctionnalités## Fonctionnalités
+
+
+
+### Actuellement Implémentées### Actuellement Implémentées
+
+
+
+**1. Authentification et Gestion des Utilisateurs****1. Authentification et Gestion des Utilisateurs**
+
+- Inscription et connexion avec email et mot de passe- Inscription et connexion avec email et mot de passe
+
+- Modification du profil utilisateur (nom, email, mot de passe)- Modification du profil utilisateur (nom, email, mot de passe)
+
+- Système de rôles dynamiques par projet :- Système de rôles dynamiques par projet :
+
+  - Administrateur de projet : droits complets (édition projet, gestion complète des tâches)  - Administrateur de projet : droits complets (édition projet, gestion complète des tâches)
+
+  - Contributeur : création et suppression de tâches uniquement  - Contributeur : création et suppression de tâches uniquement
+
+  - Contrôle d'accès strict aux projets  - Contrôle d'accès strict aux projets
+
+
+
+**2. Gestion des Projets****2. Gestion des Projets**
+
+- Création de nouveaux projets avec nom, description et contributeurs- Création de nouveaux projets avec nom, description et contributeurs
+
+- Attribution automatique du rôle d'administrateur au créateur- Attribution automatique du rôle d'administrateur au créateur
+
+- Vue d'ensemble des projets (propriétaire ou contributeur)- Vue d'ensemble des projets (propriétaire ou contributeur)
+
+- Modification et suppression de projets (administrateurs uniquement)- Modification et suppression de projets (administrateurs uniquement)
+
+- Gestion des contributeurs (ajout/retrait)- Gestion des contributeurs (ajout/retrait)
+
+- Liste des membres et leur rôle dans chaque projet- Liste des membres et leur rôle dans chaque projet
+
+
+
+**3. Gestion des Tâches****3. Gestion des Tâches**
+
+- Création de tâches complètes :- Création de tâches complètes :
+
+  - Titre et description  - Titre et description
+
+  - Date d'échéance  - Date d'échéance
+
+  - Statut (À faire, En cours, Terminée)  - Statut (À faire, En cours, Terminée)
+
+- Assignation de tâches à un ou plusieurs utilisateurs- Assignation de tâches à un ou plusieurs utilisateurs
+
+- Édition et suppression de tâches (selon les permissions)- Édition et suppression de tâches (selon les permissions)
+
+- Système de commentaires pour la collaboration- Système de commentaires pour la collaboration
+
+- Suivi du statut des tâches en temps réel- Suivi du statut des tâches en temps réel
+
+
+
+**4. Génération Automatique de Tâches par IA****4. Génération Automatique de Tâches par IA**
+
+- Interface de saisie de prompt textuel libre- Interface de saisie de prompt textuel libre
+
+- Analyse IA pour générer des tâches pertinentes- Analyse IA pour générer des tâches pertinentes
+
+- Affichage de la liste de tâches générée- Affichage de la liste de tâches générée
+
+- Possibilité de modifier, ajouter ou supprimer avant intégration- Possibilité de modifier, ajouter ou supprimer avant intégration
+
+- Association automatique des tâches au projet actif- Association automatique des tâches au projet actif
+
+- Suggestions intelligentes basées sur le contexte- Suggestions intelligentes basées sur le contexte
+
+
+
+**5. Tableau de Bord et Vues****5. Tableau de Bord et Vues**
+
+- **Tableau de bord personnel avec 3 vues** :- **Tableau de bord personnel avec 3 vues** :
+
+  1. Vue liste des tâches assignées (triées par urgence/échéance)  1. Vue liste des tâches assignées (triées par urgence/échéance)
+
+  2. Vue Kanban des tâches du mois par statut (À faire, En cours, Terminée)  2. Vue Kanban des tâches du mois par statut (À faire, En cours, Terminée)
+
+  3. Vue liste des projets avec tâches assignées (triés par urgence)  3. Vue liste des projets avec tâches assignées (triés par urgence)
+
+- **Vue projet** : Liste détaillée de toutes les tâches d'un projet- **Vue projet** : Liste détaillée de toutes les tâches d'un projet
+
+- **Statistiques en temps réel** : Métriques et indicateurs de progression- **Statistiques en temps réel** : Métriques et indicateurs de progression
+
+- Interface responsive et intuitive- Interface responsive et intuitive
+
+
+
+**6. Fonctionnalités Additionnelles****6. Fonctionnalités Additionnelles**
+
+- Notifications visuelles (toast) pour les actions utilisateur- Notifications visuelles (toast) pour les actions utilisateur
+
+- Gestion sécurisée des sessions et authentification- Gestion sécurisée des sessions et authentification
+
+- Protection des routes basée sur les rôles- Protection des routes basée sur les rôles
+
+- Interface moderne et responsive (desktop, tablette, mobile)- Interface moderne et responsive (desktop, tablette, mobile)
+
+- Thème cohérent avec Tailwind CSS- Thème cohérent avec Tailwind CSS
+
+
+
+### En Développement### En Développement
+
+
+
+**Recherche et Filtrage Avancés** (Optionnel)**Recherche et Filtrage Avancés** (Optionnel)
+
+- Recherche globale de projets et tâches- Recherche globale de projets et tâches
+
+- Filtres multiples : par assigné, date d'échéance, statut, priorité, projet- Filtres multiples :
+
   - Par assigné
-  - Par date d'échéance
+
+## Technologies Utilisées  - Par date d'échéance
+
   - Par statut
-  - Par priorité
-  - Par projet
 
-## Technologies Utilisées
+### Frontend  - Par priorité
 
-### Frontend
-- **Next.js 14** - Framework React avec App Router et Server Components
+- **Next.js 14** - Framework React avec App Router et Server Components  - Par projet
+
 - **React 18** - Bibliothèque pour interfaces utilisateur
-- **TypeScript** - Typage statique pour JavaScript
-- **Tailwind CSS** - Framework CSS utilitaire pour le design
-- **Framer Motion** - Bibliothèque d'animations fluides
-- **Lucide React** - Bibliothèque d'icônes modernes
 
-### Gestion de Formulaires et Validation
-- **React Hook Form** - Gestion performante des formulaires
-- **Zod** - Validation de schémas TypeScript-first
+- **TypeScript** - Typage statique pour JavaScript## Technologies Utilisées
+
+- **Tailwind CSS** - Framework CSS utilitaire pour le design
+
+- **Framer Motion** - Bibliothèque d'animations fluides### Frontend
+
+- **Lucide React** - Bibliothèque d'icônes modernes- **Next.js 14** - Framework React avec App Router et Server Components
+
+- **React 18** - Bibliothèque pour interfaces utilisateur
+
+### Gestion de Formulaires et Validation- **TypeScript** - Typage statique pour JavaScript
+
+- **React Hook Form** - Gestion performante des formulaires- **Tailwind CSS** - Framework CSS utilitaire pour le design
+
+- **Zod** - Validation de schémas TypeScript-first- **Framer Motion** - Bibliothèque d'animations fluides
+
+- **@hookform/resolvers** - Intégration Zod avec React Hook Form- **Lucide React** - Bibliothèque d'icônes modernes
+
+
+
+### Communication API### Gestion de Formulaires et Validation
+
+- **Axios** - Client HTTP avec intercepteurs- **React Hook Form** - Gestion performante des formulaires
+
+- **JS Cookie** - Gestion des cookies côté client- **Zod** - Validation de schémas TypeScript-first
+
 - **@hookform/resolvers** - Intégration Zod avec React Hook Form
 
-### Communication API
-- **Axios** - Client HTTP avec intercepteurs
-- **JS Cookie** - Gestion des cookies côté client
-
 ### Interface Utilisateur
-- **@headlessui/react** - Composants UI accessibles
-- **@heroicons/react** - Icônes officielles Tailwind
-- **clsx** - Utilitaire pour classes conditionnelles
+
+- **@headlessui/react** - Composants UI accessibles### Communication API
+
+- **@heroicons/react** - Icônes officielles Tailwind- **Axios** - Client HTTP avec intercepteurs
+
+- **clsx** - Utilitaire pour classes conditionnelles- **JS Cookie** - Gestion des cookies côté client
+
 - **React Hot Toast** - Notifications élégantes
 
-### Utilitaires
-- **date-fns** - Manipulation et formatage de dates
-- **Autoprefixer** - Préfixes CSS automatiques
-- **PostCSS** - Transformation CSS
+### Interface Utilisateur
 
-### Outils de Développement
-- **ESLint** - Linter JavaScript/TypeScript
-- **Prettier** - Formatage de code
-- **@typescript-eslint** - Règles ESLint pour TypeScript
+### Utilitaires- **@headlessui/react** - Composants UI accessibles
+
+- **date-fns** - Manipulation et formatage de dates- **@heroicons/react** - Icônes officielles Tailwind
+
+- **Autoprefixer** - Préfixes CSS automatiques- **clsx** - Utilitaire pour classes conditionnelles
+
+- **PostCSS** - Transformation CSS- **React Hot Toast** - Notifications élégantes
+
+
+
+### Outils de Développement### Utilitaires
+
+- **ESLint** - Linter JavaScript/TypeScript- **date-fns** - Manipulation et formatage de dates
+
+- **Prettier** - Formatage de code- **Autoprefixer** - Préfixes CSS automatiques
+
+- **@typescript-eslint** - Règles ESLint pour TypeScript- **PostCSS** - Transformation CSS
+
 - **@tailwindcss/forms** - Styles de formulaires
-- **@tailwindcss/typography** - Styles typographiques
 
-### Serveur et Build
-- **Node.js >= 18.0.0** - Runtime JavaScript
-- **Turbopack** - Bundler ultra-rapide (dev mode)
-- **Webpack** - Module bundler
+- **@tailwindcss/typography** - Styles typographiques### Outils de Développement
 
-### Architecture
-- **App Router** - Système de routage Next.js 14
-- **Server Components** - Composants React côté serveur
-- **API Routes** - Endpoints API intégrés
+- **ESLint** - Linter JavaScript/TypeScript
+
+### Serveur et Build- **Prettier** - Formatage de code
+
+- **Node.js >= 18.0.0** - Runtime JavaScript- **@typescript-eslint** - Règles ESLint pour TypeScript
+
+- **Turbopack** - Bundler ultra-rapide (dev mode)- **@tailwindcss/forms** - Styles de formulaires
+
+- **Webpack** - Module bundler- **@tailwindcss/typography** - Styles typographiques
+
+
+
+### Architecture### Serveur et Build
+
+- **App Router** - Système de routage Next.js 14- **Node.js >= 18.0.0** - Runtime JavaScript
+
+- **Server Components** - Composants React côté serveur- **Turbopack** - Bundler ultra-rapide (dev mode)
+
+- **API Routes** - Endpoints API intégrés- **Webpack** - Module bundler
+
 - **Middleware** - Logique de requête personnalisée
 
-## Structure du Projet
+### Architecture
 
-## Architecture
+## Structure du Projet- **App Router** - Système de routage Next.js 14
 
-### Architecture Next.js 14 App Router
+- **Server Components** - Composants React côté serveur
 
-L'application utilise le nouveau système App Router de Next.js 14, qui offre :
+```- **API Routes** - Endpoints API intégrés
 
-**Server Components par défaut**
-- Rendu côté serveur optimisé
-- Réduction de la taille du bundle JavaScript
-- Amélioration des performances
-- Meilleur SEO
+abricot/- **Middleware** - Logique de requête personnalisée
 
-**Client Components**
-- Marqués avec 'use client'
-- Interactivité et hooks React
-- Gestion d'état côté client
+├── public/                     # Fichiers statiques publics
+
+│   ├── favicon.svg            # Icône du site## Structure du Projet
+
+│   ├── icons/                 # Icônes SVG
+
+│   │   ├── dashboard-icon.svg```
+
+│   │   ├── projects-white.svgabricot/
+
+│   │   ├── star_1.svg├── public/                     # Fichiers statiques publics
+
+│   │   └── team-icon.svg│   ├── favicon.svg            # Icône du site
+
+│   ├── images/                # Images│   ├── icons/                 # Icônes SVG
+
+│   │   ├── backgrounds/       # Images de fond│   │   ├── dashboard-icon.svg
+
+│   │   │   ├── login-bg.jpg│   │   ├── projects-white.svg
+
+│   │   │   └── signin-bg.png│   │   ├── star_1.svg
+
+│   │   ├── icons/             # Icônes additionnelles│   │   └── team-icon.svg
+
+│   │   │   ├── calendar-icon.svg│   ├── images/                # Images
+
+│   │   │   ├── comments-icon.svg│   │   ├── backgrounds/       # Images de fond
+
+│   │   │   ├── delete-icon.svg│   │   │   ├── login-bg.jpg
+
+│   │   │   ├── edit-icon.svg│   │   │   └── signin-bg.png
+
+│   │   │   ├── folder-icon.svg│   │   ├── icons/             # Icônes additionnelles
+
+│   │   │   ├── kanban-icon.svg│   │   │   ├── calendar-icon.svg
+
+│   │   │   ├── list-icon.svg│   │   │   ├── comments-icon.svg
+
+│   │   │   └── search-icon.svg│   │   │   ├── delete-icon.svg
+
+│   │   ├── logo-black.svg│   │   │   ├── edit-icon.svg
+
+│   │   └── logo.svg│   │   │   ├── folder-icon.svg
+
+│   └── icons.json             # Configuration des icônes│   │   │   ├── kanban-icon.svg
+
+││   │   │   ├── list-icon.svg
+
+├── src/│   │   │   └── search-icon.svg
+
+│   ├── app/                   # App Router de Next.js│   │   ├── logo-black.svg
+
+│   │   ├── layout.tsx         # Layout racine│   │   └── logo.svg
+
+│   │   ├── page.tsx           # Page d'accueil│   └── icons.json             # Configuration des icônes
+
+│   │   ├── globals.css        # Styles globaux│
+
+│   │   │├── src/
+
+│   │   ├── api/               # Routes API│   ├── app/                   # App Router de Next.js
+
+│   │   │   ├── auth/          # Authentification│   │   ├── layout.tsx         # Layout racine
+
+│   │   │   │   ├── login/route.ts      # Connexion│   │   ├── page.tsx           # Page d'accueil
+
+│   │   │   │   ├── register/route.ts   # Inscription│   │   ├── globals.css        # Styles globaux
+
+│   │   │   │   ├── me/route.ts         # Profil utilisateur│   │   │
+
+│   │   │   │   ├── profile/route.ts    # Mise à jour profil│   │   ├── api/               # Routes API
+
+│   │   │   │   └── password/route.ts   # Changement mot de passe│   │   │   ├── auth/          # Authentification
+
+│   │   │   ││   │   │   │   ├── login/route.ts      # Connexion
+
+│   │   │   ├── projects/      # Gestion projets│   │   │   │   ├── register/route.ts   # Inscription
+
+│   │   │   │   ├── route.ts   # CRUD projets│   │   │   │   ├── me/route.ts         # Profil utilisateur
+
+│   │   │   │   └── [id]/      # Projet spécifique│   │   │   │   ├── profile/route.ts    # Mise à jour profil
+
+│   │   │   │       ├── route.ts│   │   │   │   └── password/route.ts   # Changement mot de passe
+
+│   │   │   │       ├── members/        # Membres du projet│   │   │   │
+
+│   │   │   │       │   ├── route.ts│   │   │   ├── projects/      # Gestion projets
+
+│   │   │   │       │   └── [userId]/route.ts│   │   │   │   ├── route.ts   # CRUD projets
+
+│   │   │   │       ├── contributors/   # Contributeurs│   │   │   │   └── [id]/      # Projet spécifique
+
+│   │   │   │       │   ├── route.ts│   │   │   │       ├── route.ts
+
+│   │   │   │       │   └── [userId]/route.ts│   │   │   │       ├── members/        # Membres du projet
+
+│   │   │   │       └── tasks/          # Tâches du projet│   │   │   │       │   ├── route.ts
+
+│   │   │   │           └── route.ts│   │   │   │       │   └── [userId]/route.ts
+
+│   │   │   ││   │   │   │       ├── contributors/   # Contributeurs
+
+│   │   │   ├── tasks/         # Gestion tâches│   │   │   │       │   ├── route.ts
+
+│   │   │   │   ├── route.ts   # CRUD tâches│   │   │   │       │   └── [userId]/route.ts
+
+│   │   │   │   └── [id]/      # Tâche spécifique│   │   │   │       └── tasks/          # Tâches du projet
+
+│   │   │   │       ├── route.ts│   │   │   │           └── route.ts
+
+│   │   │   │       └── comments/       # Commentaires│   │   │   │
+
+│   │   │   │           └── route.ts│   │   │   ├── tasks/         # Gestion tâches
+
+│   │   │   ││   │   │   │   ├── route.ts   # CRUD tâches
+
+│   │   │   ├── dashboard/     # Statistiques│   │   │   │   └── [id]/      # Tâche spécifique
+
+│   │   │   │   └── tasks/route.ts│   │   │   │       ├── route.ts
+
+│   │   │   ││   │   │   │       └── comments/       # Commentaires
+
+│   │   │   ├── users/         # Utilisateurs│   │   │   │           └── route.ts
+
+│   │   │   │   ├── route.ts│   │   │   │
+
+│   │   │   │   └── [id]/route.ts│   │   │   ├── dashboard/     # Statistiques
+
+│   │   │   ││   │   │   │   └── tasks/route.ts
+
+│   │   │   └── ai/            # Intelligence Artificielle│   │   │   │
+
+│   │   │       └── generate-task/route.ts│   │   │   ├── users/         # Utilisateurs
+
+│   │   ││   │   │   │   ├── route.ts
+
+│   │   ├── auth/              # Pages d'authentification│   │   │   │   └── [id]/route.ts
+
+│   │   │   ├── login/page.tsx│   │   │   │
+
+│   │   │   ├── register/page.tsx│   │   │   └── ai/            # Intelligence Artificielle
+
+│   │   │   └── forgot-password/page.tsx│   │   │       └── generate-task/route.ts
+
+│   │   ││   │   │
+
+│   │   ├── dashboard/         # Tableau de bord│   │   ├── auth/              # Pages d'authentification
+
+│   │   │   └── page.tsx│   │   │   ├── login/page.tsx
+
+│   │   ││   │   │   ├── register/page.tsx
+
+│   │   ├── projects/          # Pages projets│   │   │   └── forgot-password/page.tsx
+
+│   │   │   ├── page.tsx       # Liste des projets│   │   │
+
+│   │   │   └── [id]/page.tsx  # Détail projet│   │   ├── dashboard/         # Tableau de bord
+
+│   │   ││   │   │   └── page.tsx
+
+│   │   ├── tasks/             # Pages tâches│   │   │
+
+│   │   │   └── page.tsx│   │   ├── projects/          # Pages projets
+
+│   │   ││   │   │   ├── page.tsx       # Liste des projets
+
+│   │   ├── calendar/          # Calendrier│   │   │   └── [id]/page.tsx  # Détail projet
+
+│   │   │   └── page.tsx│   │   │
+
+│   │   ││   │   ├── tasks/             # Pages tâches
+
+│   │   ├── reports/           # Rapports│   │   │   └── page.tsx
+
+│   │   │   └── page.tsx│   │   │
+
+│   │   ││   │   ├── calendar/          # Calendrier
+
+│   │   ├── team/              # Équipe│   │   │   └── page.tsx
+
+│   │   │   └── page.tsx│   │   │
+
+│   │   ││   │   ├── reports/           # Rapports
+
+│   │   ├── account/           # Compte utilisateur│   │   │   └── page.tsx
+
+│   │   │   └── page.tsx│   │   │
+
+│   │   ││   │   ├── team/              # Équipe
+
+│   │   ├── ai/                # IA│   │   │   └── page.tsx
+
+│   │   │   └── page.tsx│   │   │
+
+│   │   ││   │   ├── account/           # Compte utilisateur
+
+│   │   └── showcase/          # Vitrine│   │   │   └── page.tsx
+
+│   │       └── page.tsx│   │   │
+
+│   ││   │   ├── ai/                # IA
+
+│   ├── components/            # Composants React│   │   │   └── page.tsx
+
+│   │   ├── layout/            # Composants de mise en page│   │   │
+
+│   │   │   ├── Layout.tsx     # Layout principal│   │   └── showcase/          # Vitrine
+
+│   │   │   ├── Header.tsx     # En-tête│   │       └── page.tsx
+
+│   │   │   ├── Sidebar.tsx    # Barre latérale│   │
+
+│   │   │   ├── Footer.tsx     # Pied de page│   ├── components/            # Composants React
+
+│   │   │   └── index.ts       # Exports│   │   ├── layout/            # Composants de mise en page
+
+│   │   ││   │   │   ├── Layout.tsx     # Layout principal
+
+│   │   ├── auth/              # Composants d'authentification│   │   │   ├── Header.tsx     # En-tête
+
+│   │   │   ├── ProtectedRoute.tsx  # Protection de routes│   │   │   ├── Sidebar.tsx    # Barre latérale
+
+│   │   │   ├── RoleGuard.tsx       # Contrôle d'accès│   │   │   ├── Footer.tsx     # Pied de page
+
+│   │   │   └── index.ts│   │   │   └── index.ts       # Exports
+
+│   │   ││   │   │
+
+│   │   ├── ui/                # Composants d'interface│   │   ├── auth/              # Composants d'authentification
+
+│   │   │   ├── Button.tsx     # Bouton réutilisable│   │   │   ├── ProtectedRoute.tsx  # Protection de routes
+
+│   │   │   ├── Input.tsx      # Champ de saisie│   │   │   ├── RoleGuard.tsx       # Contrôle d'accès
+
+│   │   │   ├── Card.tsx       # Carte de contenu│   │   │   └── index.ts
+
+│   │   │   ├── Modal.tsx      # Modal générique│   │   │
+
+│   │   │   ├── TaskCard.tsx   # Carte de tâche│   │   ├── ui/                # Composants d'interface
+
+│   │   │   ├── ProjectTaskCard.tsx  # Carte projet│   │   │   ├── Button.tsx     # Bouton réutilisable
+
+│   │   │   ├── KanbanColumn.tsx     # Colonne Kanban│   │   │   ├── Input.tsx      # Champ de saisie
+
+│   │   │   ├── Tag.tsx              # Tag/étiquette│   │   │   ├── Card.tsx       # Carte de contenu
+
+│   │   │   ├── Logo.tsx             # Logo│   │   │   ├── Modal.tsx      # Modal générique
+
+│   │   │   ├── CreateProjectModal.tsx│   │   │   ├── TaskCard.tsx   # Carte de tâche
+
+│   │   │   ├── EditProjectModal.tsx│   │   │   ├── ProjectTaskCard.tsx  # Carte projet
+
+│   │   │   ├── CreateTaskModal.tsx│   │   │   ├── KanbanColumn.tsx     # Colonne Kanban
+
+│   │   │   ├── EditTaskModal.tsx│   │   │   ├── Tag.tsx              # Tag/étiquette
+
+│   │   │   ├── AITaskModal.tsx│   │   │   ├── Logo.tsx             # Logo
+
+│   │   │   ├── ConfirmModal.tsx│   │   │   ├── CreateProjectModal.tsx
+
+│   │   │   └── index.ts│   │   │   ├── EditProjectModal.tsx
+
+│   │   ││   │   │   ├── CreateTaskModal.tsx
+
+│   │   ├── examples/          # Exemples de composants│   │   │   ├── EditTaskModal.tsx
+
+│   │   │   └── ResponsiveExample.tsx│   │   │   ├── AITaskModal.tsx
+
+│   │   ││   │   │   ├── ConfirmModal.tsx
+
+│   │   ├── Header.tsx         # En-tête alternatif│   │   │   └── index.ts
+
+│   │   ├── Footer.tsx         # Pied de page alternatif│   │   │
+
+│   │   └── index.ts           # Exports généraux│   │   ├── examples/          # Exemples de composants
+
+│   ││   │   │   └── ResponsiveExample.tsx
+
+│   ├── contexts/              # Contextes React│   │   │
+
+│   │   └── AuthContext.tsx    # Contexte d'authentification│   │   ├── Header.tsx         # En-tête alternatif
+
+│   ││   │   ├── Footer.tsx         # Pied de page alternatif
+
+│   ├── hooks/                 # Hooks personnalisés│   │   └── index.ts           # Exports généraux
+
+│   │   ├── useAuth.ts         # Hook d'authentification│   │
+
+│   │   └── useFormValidation.ts # Hook de validation│   ├── contexts/              # Contextes React
+
+│   ││   │   └── AuthContext.tsx    # Contexte d'authentification
+
+│   ├── services/              # Services d'API│   │
+
+│   │   ├── auth.ts            # Services d'authentification│   ├── hooks/                 # Hooks personnalisés
+
+│   │   ├── projects.ts        # Services de projets│   │   ├── useAuth.ts         # Hook d'authentification
+
+│   │   ├── tasks.ts           # Services de tâches│   │   └── useFormValidation.ts # Hook de validation
+
+│   │   ├── comments.ts        # Services de commentaires│   │
+
+│   │   └── users.ts           # Services d'utilisateurs│   ├── services/              # Services d'API
+
+│   ││   │   ├── auth.ts            # Services d'authentification
+
+│   ├── lib/                   # Bibliothèques et configurations│   │   ├── projects.ts        # Services de projets
+
+│   │   ├── api.ts             # Configuration Axios│   │   ├── tasks.ts           # Services de tâches
+
+│   │   ├── theme.ts           # Configuration du thème│   │   ├── comments.ts        # Services de commentaires
+
+│   │   └── design-tokens.ts   # Tokens de design│   │   └── users.ts           # Services d'utilisateurs
+
+│   ││   │
+
+│   ├── types/                 # Définitions TypeScript│   ├── lib/                   # Bibliothèques et configurations
+
+│   │   ├── index.ts           # Types généraux│   │   ├── api.ts             # Configuration Axios
+
+│   │   ├── auth.ts            # Types d'authentification│   │   ├── theme.ts           # Configuration du thème
+
+│   │   ├── project.ts         # Types de projets│   │   └── design-tokens.ts   # Tokens de design
+
+│   │   ├── task.ts            # Types de tâches│   │
+
+│   │   └── backend.ts         # Types backend│   ├── types/                 # Définitions TypeScript
+
+│   ││   │   ├── index.ts           # Types généraux
+
+│   └── utils/                 # Fonctions utilitaires│   │   ├── auth.ts            # Types d'authentification
+
+│       └── index.ts           # Utilitaires divers│   │   ├── project.ts         # Types de projets
+
+││   │   ├── task.ts            # Types de tâches
+
+├── middleware.ts              # Middleware Next.js│   │   └── backend.ts         # Types backend
+
+├── next.config.js             # Configuration Next.js│   │
+
+├── tailwind.config.js         # Configuration Tailwind│   └── utils/                 # Fonctions utilitaires
+
+├── postcss.config.js          # Configuration PostCSS│       └── index.ts           # Utilitaires divers
+
+├── tsconfig.json              # Configuration TypeScript│
+
+├── next-env.d.ts              # Types Next.js├── middleware.ts              # Middleware Next.js
+
+├── .eslintrc.json             # Configuration ESLint├── next.config.js             # Configuration Next.js
+
+├── .prettierrc.json           # Configuration Prettier├── tailwind.config.js         # Configuration Tailwind
+
+├── .gitignore                 # Fichiers ignorés par Git├── postcss.config.js          # Configuration PostCSS
+
+├── .env.example               # Exemple de variables d'environnement├── tsconfig.json              # Configuration TypeScript
+
+├── package.json               # Dépendances et scripts├── next-env.d.ts              # Types Next.js
+
+├── package-lock.json          # Verrouillage des versions├── .eslintrc.json             # Configuration ESLint
+
+├── yarn.lock                  # Verrouillage Yarn├── .prettierrc.json           # Configuration Prettier
+
+└── README.md                  # Documentation├── .gitignore                 # Fichiers ignorés par Git
+
+```├── .env.example               # Exemple de variables d'environnement
+
+├── package.json               # Dépendances et scripts
+
+## Installation├── package-lock.json          # Verrouillage des versions
+
+├── yarn.lock                  # Verrouillage Yarn
+
+### Prérequis└── README.md                  # Documentation
+
+```
+
+- **Node.js**: Version 18.0.0 ou supérieure
+
+- **Gestionnaire de paquets**: npm, yarn ou pnpm## Architecture
+
+- **Navigateur moderne**: Chrome, Firefox, Safari ou Edge
+
+- **Éditeur de code**: Visual Studio Code recommandé### Architecture Next.js 14 App Router
+
+
+
+### Étapes d'InstallationL'application utilise le nouveau système App Router de Next.js 14, qui offre :
+
+
+
+1. **Cloner le projet****Server Components par défaut**
+
+   ```powershell- Rendu côté serveur optimisé
+
+   git clone https://github.com/AvelinoBorges/Abricot-Front.git- Réduction de la taille du bundle JavaScript
+
+   cd Abricot-Front- Amélioration des performances
+
+   ```- Meilleur SEO
+
+
+
+2. **Installer les dépendances****Client Components**
+
+   ```powershell- Marqués avec 'use client'
+
+   npm install- Interactivité et hooks React
+
+   ```- Gestion d'état côté client
+
 - Événements utilisateur
 
-**Route Handlers (API)**
-- Endpoints API dans `/app/api`
-- Support des méthodes HTTP (GET, POST, PUT, DELETE)
-- Middleware personnalisé
-- Gestion des erreurs centralisée
+3. **Configurer les variables d'environnement**
 
-### Architecture des Composants
+   **Route Handlers (API)**
 
-**Pattern de Composition**
-```
-Layout (racine)
-  ├── Header
+   Créer un fichier `.env.local` à la racine du projet :- Endpoints API dans `/app/api`
+
+   ```env- Support des méthodes HTTP (GET, POST, PUT, DELETE)
+
+   # API Backend- Middleware personnalisé
+
+   NEXT_PUBLIC_API_URL=http://localhost:3000- Gestion des erreurs centralisée
+
+   
+
+   # Configuration Next.js### Architecture des Composants
+
+   NEXT_PUBLIC_APP_URL=http://localhost:3001
+
+   **Pattern de Composition**
+
+   # Clés API (si nécessaire)```
+
+   NEXT_PUBLIC_AI_API_KEY=votre_cle_apiLayout (racine)
+
+   ```  ├── Header
+
   │   ├── Logo
-  │   ├── Navigation
-  │   └── UserMenu
-  ├── Sidebar
-  │   ├── NavItems
+
+4. **Démarrer le serveur de développement**  │   ├── Navigation
+
+   ```powershell  │   └── UserMenu
+
+   npm run dev  ├── Sidebar
+
+   ```  │   ├── NavItems
+
   │   └── UserProfile
-  ├── Main Content (pages)
-  │   ├── Page-specific components
-  │   └── UI components
+
+5. **Accéder à l'application**  ├── Main Content (pages)
+
+     │   ├── Page-specific components
+
+   Ouvrir le navigateur et accéder à : [http://localhost:3001](http://localhost:3001)  │   └── UI components
+
   └── Footer
+
+## Configuration```
+
+
+
+### Variables d'Environnement**Hiérarchie des Composants**
+
 ```
 
-**Hiérarchie des Composants**
-```
-Components/
+Créer un fichier `.env.local` avec les variables suivantes :Components/
+
   ├── layout/          # Structure de page
-  ├── auth/            # Authentification
-  ├── ui/              # Composants réutilisables
-  └── examples/        # Exemples et demos
+
+```env  ├── auth/            # Authentification
+
+# URL de l'API backend  ├── ui/              # Composants réutilisables
+
+NEXT_PUBLIC_API_URL=http://localhost:3000  └── examples/        # Exemples et demos
+
 ```
 
-### Gestion d'État
+# URL de l'application
 
-**Context API**
-- `AuthContext` : État d'authentification global
+NEXT_PUBLIC_APP_URL=http://localhost:3001### Gestion d'État
+
+
+
+# Clé API pour l'IA (optionnel)**Context API**
+
+NEXT_PUBLIC_AI_API_KEY=your_api_key_here- `AuthContext` : État d'authentification global
+
 - Accessible dans toute l'application
-- Provider au niveau racine
 
-**React Hooks**
+# Configuration de production (optionnel)- Provider au niveau racine
+
+NODE_ENV=development
+
+```**React Hooks**
+
 - `useState` : État local
-- `useEffect` : Effets de bord
+
+### Scripts Disponibles- `useEffect` : Effets de bord
+
 - `useContext` : Accès aux contextes
-- `useAuth` : Hook personnalisé d'authentification
 
-**Gestion de Formulaires**
+```powershell- `useAuth` : Hook personnalisé d'authentification
+
+# Développement avec Turbopack (ultra-rapide)
+
+npm run dev**Gestion de Formulaires**
+
 - React Hook Form pour les performances
-- Validation avec Zod
-- État géré localement
 
-### Flux de Requête
+# Build de production- Validation avec Zod
+
+npm run build- État géré localement
+
+
+
+# Démarrer en production### Flux de Requête
+
+npm run start
 
 ```
-1. Utilisateur accède à /dashboard
-2. middleware.ts vérifie l'authentification
-3. Si authentifié → Continue
+
+# Linting1. Utilisateur accède à /dashboard
+
+npm run lint2. middleware.ts vérifie l'authentification
+
+```3. Si authentifié → Continue
+
 4. app/dashboard/page.tsx (Server Component)
-5. Récupération des données côté serveur
+
+## Utilisation5. Récupération des données côté serveur
+
 6. Rendu HTML côté serveur
-7. Hydratation côté client
+
+### Création de Compte7. Hydratation côté client
+
 8. Composants interactifs (Client Components)
-9. Réponse envoyée au navigateur
-```
 
-### Communication API
+1. Accéder à la page d'inscription : `/auth/register`9. Réponse envoyée au navigateur
 
-**Configuration Axios** (`lib/api.ts`)
+2. Remplir le formulaire avec email, nom et mot de passe```
+
+3. Cliquer sur "S'inscrire"
+
+4. Redirection automatique vers le tableau de bord### Communication API
+
+
+
+### Connexion**Configuration Axios** (`lib/api.ts`)
+
 ```typescript
-import axios from 'axios';
 
-const api = axios.create({
+1. Accéder à : `/auth/login`import axios from 'axios';
+
+2. Saisir email et mot de passe
+
+3. Cliquer sur "Se connecter"const api = axios.create({
+
   baseURL: process.env.NEXT_PUBLIC_API_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
 
-// Intercepteur pour ajouter le token
+### Créer un Projet  headers: {
+
+    'Content-Type': 'application/json',
+
+1. Accéder au dashboard : `/dashboard`  },
+
+2. Cliquer sur "Nouveau Projet"});
+
+3. Remplir le formulaire (nom, description, contributeurs)
+
+4. Cliquer sur "Créer le projet"// Intercepteur pour ajouter le token
+
 api.interceptors.request.use((config) => {
-  const token = getToken();
+
+### Gérer les Tâches  const token = getToken();
+
   if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+
+**Créer une tâche :**    config.headers.Authorization = `Bearer ${token}`;
+
+1. Dans un projet, cliquer sur "Nouvelle Tâche"  }
+
+2. Remplir les informations (titre, description, priorité, assigné, date)  return config;
+
+3. Cliquer sur "Créer"});
+
 ```
 
-**Services** (`services/`)
-- Encapsulation de la logique API
+**Vue Kanban :**
+
+- Accéder à `/tasks` pour voir les tâches organisées par statut**Services** (`services/`)
+
+- Glisser-déposer les tâches entre les colonnes- Encapsulation de la logique API
+
 - Méthodes typées avec TypeScript
-- Gestion des erreurs
+
+## Sécurité- Gestion des erreurs
+
 - Transformation des données
+
+### Mesures de Sécurité Implémentées
 
 ### Système de Routing
 
-**App Router automatique**
-```
-app/
-  ├── page.tsx                → /
+- **Authentification**: Tokens JWT, cookies sécurisés (httpOnly, secure)
+
+- **Protection des Routes**: Middleware Next.js, composants ProtectedRoute et RoleGuard**App Router automatique**
+
+- **Protection XSS**: Échappement automatique par React, validation avec Zod```
+
+- **Protection CSRF**: Tokens CSRF, vérification des originesapp/
+
+- **Validation des Données**: Validation côté client et serveur avec TypeScript  ├── page.tsx                → /
+
   ├── dashboard/
-  │   └── page.tsx            → /dashboard
+
+## Architecture  │   └── page.tsx            → /dashboard
+
   ├── projects/
-  │   ├── page.tsx            → /projects
+
+### Architecture Next.js 14 App Router  │   ├── page.tsx            → /projects
+
   │   └── [id]/
-  │       └── page.tsx        → /projects/:id
+
+L'application utilise le nouveau système App Router de Next.js 14 avec :  │       └── page.tsx        → /projects/:id
+
   └── api/
-      └── projects/
-          └── route.ts        → /api/projects
-```
+
+- **Server Components par défaut** : Rendu côté serveur optimisé      └── projects/
+
+- **Client Components** : Marqués avec 'use client' pour l'interactivité          └── route.ts        → /api/projects
+
+- **Route Handlers (API)** : Endpoints API dans `/app/api````
+
+- **Middleware** : Gestion de l'authentification et des redirections
 
 **Routes Dynamiques**
-- `[id]` : Paramètre dynamique
+
+### Flux de Requête- `[id]` : Paramètre dynamique
+
 - `[...slug]` : Capture tout
-- Accès via `params` dans les composants
 
-### Typage TypeScript
+```- Accès via `params` dans les composants
 
-**Définitions de Types** (`types/`)
-```typescript
-// types/project.ts
-export interface Project {
-  id: string;
-  name: string;
+1. Utilisateur accède à /dashboard
+
+2. middleware.ts vérifie l'authentification### Typage TypeScript
+
+3. Si authentifié → Continue
+
+4. app/dashboard/page.tsx (Server Component)**Définitions de Types** (`types/`)
+
+5. Récupération des données côté serveur```typescript
+
+6. Rendu HTML côté serveur// types/project.ts
+
+7. Hydratation côté clientexport interface Project {
+
+8. Composants interactifs (Client Components)  id: string;
+
+```  name: string;
+
   description: string;
-  createdAt: Date;
+
+## Routes API  createdAt: Date;
+
   members: User[];
+
+### Authentification}
+
+| Méthode | URL | Description |
+
+|---------|-----|-------------|// types/task.ts
+
+| POST | `/api/auth/register` | Inscription utilisateur |export interface Task {
+
+| POST | `/api/auth/login` | Connexion utilisateur |  id: string;
+
+| GET | `/api/auth/me` | Informations utilisateur |  title: string;
+
+| PUT | `/api/auth/profile` | Mise à jour profil |  status: 'todo' | 'in_progress' | 'done';
+
+| POST | `/api/auth/password` | Changement mot de passe |  priority: 'low' | 'medium' | 'high';
+
 }
 
-// types/task.ts
-export interface Task {
-  id: string;
-  title: string;
-  status: 'todo' | 'in_progress' | 'done';
-  priority: 'low' | 'medium' | 'high';
-}
-```
+### Projets```
 
-**Avantages**
-- Auto-complétion
-- Détection d'erreurs à la compilation
-- Documentation automatique
-- Refactoring sûr
+| Méthode | URL | Description |
+
+|---------|-----|-------------|**Avantages**
+
+| GET | `/api/projects` | Liste des projets |- Auto-complétion
+
+| POST | `/api/projects` | Créer un projet |- Détection d'erreurs à la compilation
+
+| GET | `/api/projects/[id]` | Détails d'un projet |- Documentation automatique
+
+| PUT | `/api/projects/[id]` | Modifier un projet |- Refactoring sûr
+
+| DELETE | `/api/projects/[id]` | Supprimer un projet |
 
 ## Routes API
 
-### Documentation des Endpoints
+### Tâches
 
-### Authentification
+| Méthode | URL | Description |### Documentation des Endpoints
 
-| Méthode | URL | Description | Auth | Body |
-|---------|-----|-------------|------|------|
-| POST | `/api/auth/register` | Inscription utilisateur | Non | `{ email, password, name }` |
+|---------|-----|-------------|
+
+| GET | `/api/tasks` | Liste des tâches |### Authentification
+
+| POST | `/api/tasks` | Créer une tâche |
+
+| GET | `/api/tasks/[id]` | Détails d'une tâche || Méthode | URL | Description | Auth | Body |
+
+| PUT | `/api/tasks/[id]` | Modifier une tâche ||---------|-----|-------------|------|------|
+
+| DELETE | `/api/tasks/[id]` | Supprimer une tâche || POST | `/api/auth/register` | Inscription utilisateur | Non | `{ email, password, name }` |
+
 | POST | `/api/auth/login` | Connexion utilisateur | Non | `{ email, password }` |
-| GET | `/api/auth/me` | Informations utilisateur | Oui | - |
-| PUT | `/api/auth/profile` | Mise à jour profil | Oui | `{ name, email, photo }` |
-| POST | `/api/auth/password` | Changement mot de passe | Oui | `{ oldPassword, newPassword }` |
+
+### Intelligence Artificielle| GET | `/api/auth/me` | Informations utilisateur | Oui | - |
+
+| Méthode | URL | Description || PUT | `/api/auth/profile` | Mise à jour profil | Oui | `{ name, email, photo }` |
+
+|---------|-----|-------------|| POST | `/api/auth/password` | Changement mot de passe | Oui | `{ oldPassword, newPassword }` |
+
+| POST | `/api/ai/generate-task` | Générer tâche avec IA |
 
 ### Projets
 
+## Développement
+
 | Méthode | URL | Description | Auth | Body |
-|---------|-----|-------------|------|------|
+
+### Ajouter un Nouveau Composant|---------|-----|-------------|------|------|
+
 | GET | `/api/projects` | Liste des projets | Oui | - |
-| POST | `/api/projects` | Créer un projet | Oui | `{ name, description, startDate, endDate }` |
-| GET | `/api/projects/[id]` | Détails d'un projet | Oui | - |
-| PUT | `/api/projects/[id]` | Modifier un projet | Oui | `{ name, description, ... }` |
+
+1. Créer le fichier dans `src/components/ui/MonComposant.tsx`| POST | `/api/projects` | Créer un projet | Oui | `{ name, description, startDate, endDate }` |
+
+2. Implémenter le composant avec TypeScript| GET | `/api/projects/[id]` | Détails d'un projet | Oui | - |
+
+3. Exporter dans `index.ts`| PUT | `/api/projects/[id]` | Modifier un projet | Oui | `{ name, description, ... }` |
+
 | DELETE | `/api/projects/[id]` | Supprimer un projet | Oui | - |
+
+### Ajouter une Nouvelle Page
 
 ### Membres de Projet
 
-| Méthode | URL | Description | Auth | Body |
+1. Créer `src/app/ma-page/page.tsx`
+
+2. Accessible automatiquement à `/ma-page`| Méthode | URL | Description | Auth | Body |
+
 |---------|-----|-------------|------|------|
-| GET | `/api/projects/[id]/members` | Liste des membres | Oui | - |
+
+### Debugging| GET | `/api/projects/[id]/members` | Liste des membres | Oui | - |
+
 | POST | `/api/projects/[id]/members` | Ajouter un membre | Oui | `{ userId, role }` |
-| PUT | `/api/projects/[id]/members/[userId]` | Modifier rôle | Oui | `{ role }` |
-| DELETE | `/api/projects/[id]/members/[userId]` | Retirer un membre | Oui | - |
 
-### Contributeurs
+- Erreurs affichées automatiquement en développement| PUT | `/api/projects/[id]/members/[userId]` | Modifier rôle | Oui | `{ role }` |
 
-| Méthode | URL | Description | Auth | Body |
+- React Developer Tools pour inspecter les composants| DELETE | `/api/projects/[id]/members/[userId]` | Retirer un membre | Oui | - |
+
+- Console du navigateur pour les logs client
+
+- Terminal pour les logs serveur### Contributeurs
+
+
+
+## Roadmap| Méthode | URL | Description | Auth | Body |
+
 |---------|-----|-------------|------|------|
-| GET | `/api/projects/[id]/contributors` | Liste contributeurs | Oui | - |
+
+### Version 1.0 - Actuelle ✅| GET | `/api/projects/[id]/contributors` | Liste contributeurs | Oui | - |
+
 | POST | `/api/projects/[id]/contributors` | Ajouter contributeur | Oui | `{ userId }` |
-| DELETE | `/api/projects/[id]/contributors/[userId]` | Retirer contributeur | Oui | - |
 
-### Tâches
+- [x] Authentification et gestion des utilisateurs| DELETE | `/api/projects/[id]/contributors/[userId]` | Retirer contributeur | Oui | - |
 
-| Méthode | URL | Description | Auth | Body |
-|---------|-----|-------------|------|------|
+- [x] Gestion des projets
+
+- [x] Gestion des tâches### Tâches
+
+- [x] Génération automatique de tâches par IA
+
+- [x] Tableau de bord avec 3 vues| Méthode | URL | Description | Auth | Body |
+
+- [x] Interface responsive|---------|-----|-------------|------|------|
+
 | GET | `/api/tasks` | Liste des tâches | Oui | `?projectId=...&status=...` |
-| POST | `/api/tasks` | Créer une tâche | Oui | `{ title, description, priority, ... }` |
+
+### Version 1.1 - À venir| POST | `/api/tasks` | Créer une tâche | Oui | `{ title, description, priority, ... }` |
+
 | GET | `/api/tasks/[id]` | Détails d'une tâche | Oui | - |
-| PUT | `/api/tasks/[id]` | Modifier une tâche | Oui | `{ title, status, ... }` |
-| DELETE | `/api/tasks/[id]` | Supprimer une tâche | Oui | - |
 
-### Commentaires
+- [ ] Recherche et filtrage avancés| PUT | `/api/tasks/[id]` | Modifier une tâche | Oui | `{ title, status, ... }` |
 
-| Méthode | URL | Description | Auth | Body |
+- [ ] Notifications en temps réel| DELETE | `/api/tasks/[id]` | Supprimer une tâche | Oui | - |
+
+- [ ] Génération de rapports PDF
+
+- [ ] Mode hors-ligne### Commentaires
+
+
+
+## Auteur| Méthode | URL | Description | Auth | Body |
+
 |---------|-----|-------------|------|------|
-| GET | `/api/tasks/[id]/comments` | Liste des commentaires | Oui | - |
+
+**Avelino Borges**| GET | `/api/tasks/[id]/comments` | Liste des commentaires | Oui | - |
+
 | POST | `/api/tasks/[id]/comments` | Ajouter un commentaire | Oui | `{ content }` |
+
+Développé pour le projet OpenClassrooms
 
 ### Tâches de Projet
 
+## Licence
+
 | Méthode | URL | Description | Auth | Body |
-|---------|-----|-------------|------|------|
+
+Ce projet est un projet éducatif. Tous droits réservés.|---------|-----|-------------|------|------|
+
 | GET | `/api/projects/[id]/tasks` | Tâches d'un projet | Oui | `?status=...` |
+
+## Remerciements
 
 ### Dashboard
 
-| Méthode | URL | Description | Auth | Body |
-|---------|-----|-------------|------|------|
-| GET | `/api/dashboard/tasks` | Statistiques dashboard | Oui | - |
+- **Next.js Team** pour l'excellent framework
+
+- **Vercel** pour l'hébergement et les outils| Méthode | URL | Description | Auth | Body |
+
+- **Tailwind Labs** pour Tailwind CSS|---------|-----|-------------|------|------|
+
+- **OpenClassrooms** pour la formation| GET | `/api/dashboard/tasks` | Statistiques dashboard | Oui | - |
+
+- **La communauté open source** pour les outils et bibliothèques
 
 ### Utilisateurs
 
-| Méthode | URL | Description | Auth | Body |
-|---------|-----|-------------|------|------|
-| GET | `/api/users` | Liste des utilisateurs | Oui | `?search=...` |
-| GET | `/api/users/[id]` | Détails d'un utilisateur | Oui | - |
-
-### Intelligence Artificielle
+## Support
 
 | Méthode | URL | Description | Auth | Body |
-|---------|-----|-------------|------|------|
-| POST | `/api/ai/generate-task` | Générer tâche avec IA | Oui | `{ context, description }` |
+
+Pour obtenir de l'aide :|---------|-----|-------------|------|------|
+
+- Ouvrir une issue dans le dépôt du projet| GET | `/api/users` | Liste des utilisateurs | Oui | `?search=...` |
+
+- Consulter la documentation officielle de Next.js| GET | `/api/users/[id]` | Détails d'un utilisateur | Oui | - |
+
+
+
+---### Intelligence Artificielle
+
+
+
+**Version** : 0.1.0  | Méthode | URL | Description | Auth | Body |
+
+**Dernière mise à jour** : 21 octobre 2025  |---------|-----|-------------|------|------|
+
+**Statut** : En développement actif| POST | `/api/ai/generate-task` | Générer tâche avec IA | Oui | `{ context, description }` |
+
 
 ### Codes de Réponse HTTP
 
