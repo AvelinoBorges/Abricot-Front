@@ -1,0 +1,2029 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Importation des polices Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&display=swap');
+
+/* Variables CSS customizées basées sur le design Figma */
+:root {
+  /* Brand Colors */
+  --brand-dark-orange: #D3590B;
+  --brand-main-orange: #FF8B42;
+  --brand-light-orange: #FFE8D9;
+  
+  /* Neutral Colors */
+  --neutral-50: #F9FAFB;
+  --neutral-100: #F3F4F6;
+  --neutral-200: #E5E7EB;
+  --neutral-400: #9CA3AF;
+  --neutral-600: #6B7280;
+  --neutral-800: #1F1F1F;
+  --neutral-950: #0F0F0F;
+  --neutral-white: #FFFFFF;
+  
+  /* System Colors */
+  --error-red: #EF4444;
+  --error-red-light: #FFE0E0;
+  --warning-orange: #E08D00;
+  --warning-orange-light: #FFF0D7;
+  --success-green: #27AE60;
+  --success-green-light: #F1FFF7;
+  --info-blue: #3B82F6;
+  --info-blue-light: #E0ECFF;
+  
+  /* Shadows */
+  --shadow-menu: 0px 4px 12px 1px rgba(0, 0, 0, 0.02);
+  --shadow-button: 0px 4px 12px 1px rgba(0, 0, 0, 0.02);
+  --shadow-card: 0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px 0px rgba(0, 0, 0, 0.06);
+  --shadow-focus: 0 0 0 2px rgba(255, 139, 66, 0.3);
+  
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0, 0, 0.2, 1);
+  --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Configuration de base pour améliorer l'accessibilité */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Prevenir scroll quando modal está aberto */
+body.modal-open {
+  overflow: hidden !important;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Auth pages - Prevenir scroll horizontal e vertical */
+body:has(.auth-page) {
+  overflow: hidden !important;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Focus visible para l'accessibilité */
+*:focus-visible {
+  outline: 2px solid var(--brand-main-orange);
+  outline-offset: 2px;
+}
+
+/* ========== COMPOSANTS LAYER ========== */
+@layer components {
+  /* Typography classes basées sur Figma */
+  .text-h1 {
+    @apply font-heading font-bold text-4xl;
+  }
+
+  .text-h4 {
+    @apply font-heading font-semibold text-xl;
+  }
+
+  .text-h5 {
+    @apply font-heading font-semibold text-lg;
+  }
+
+  .text-body-l {
+    @apply font-sans font-normal text-lg;
+  }
+
+  .text-body-m {
+    @apply font-sans font-normal text-base;
+  }
+
+  .text-body-s {
+    @apply font-sans font-normal text-sm;
+  }
+
+  .text-body-xs {
+    @apply font-sans font-normal text-xs;
+  }
+
+  .text-body-2xs {
+    @apply font-sans font-normal text-2xs;
+  }
+
+  .text-caption-l {
+    @apply font-sans font-normal text-sm uppercase tracking-wider;
+  }
+
+  /* Boutons basés sur le design system Figma */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+           bg-orange-600 hover:bg-orange-500 
+           text-white font-medium text-sm
+           rounded-md transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-30 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-orange-600;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-white border border-orange-600 hover:bg-orange-50
+           text-orange-600 font-medium text-sm
+           rounded-md transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-30 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           bg-transparent hover:bg-orange-50
+           text-orange-600 font-medium text-sm
+           rounded-md transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-30 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent;
+  }
+
+  .btn-icon {
+    @apply inline-flex items-center justify-center p-3
+           bg-white border border-gray-200 hover:border-orange-600
+           text-gray-600 hover:text-orange-600
+           rounded-md transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-30 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Inputs basés sur le design system */
+  .input-base {
+    @apply w-full px-4 py-3 
+           bg-white border border-gray-200 
+           text-gray-900 placeholder:text-gray-600
+           rounded-xs transition-all duration-200
+           focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-100;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500
+           text-red-500;
+  }
+
+  /* Tags/Labels basés sur le design system */
+  .tag-base {
+    @apply inline-flex items-center gap-1 px-4 py-1 
+           text-sm font-medium rounded-xl;
+  }
+
+  .tag-primary {
+    @apply tag-base bg-orange-100 text-orange-600;
+  }
+
+  .tag-neutral {
+    @apply tag-base bg-gray-200 text-gray-600;
+  }
+
+  .tag-success {
+    @apply tag-base bg-green-100 text-green-600;
+  }
+
+  .tag-warning {
+    @apply tag-base bg-system-warning-orange-light text-system-warning-orange;
+  }
+
+  .tag-error {
+    @apply tag-base bg-red-100 text-red-600;
+  }
+
+  /* Cards basées sur le design Figma */
+  .card-base {
+    @apply bg-white border border-gray-200 rounded-md p-6 
+           shadow-card transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card-base hover:shadow-lg hover:border-gray-400;
+  }
+
+  .card-project {
+    @apply card-base space-y-6;
+  }
+
+  .card-task {
+    @apply card-base hover:shadow-lg transition-all duration-200;
+  }
+
+  /* Menu de navigation */
+  .menu-sidebar {
+    @apply bg-white shadow-menu border-r border-gray-200;
+  }
+
+  .menu-item {
+    @apply flex items-center gap-4 px-6 py-4 
+           text-orange-600 hover:bg-orange-50
+           rounded-md transition-all duration-200
+           focus:outline-none focus:bg-orange-50;
+  }
+
+  .menu-item-active {
+    @apply menu-item bg-gray-900 text-white hover:bg-gray-800;
+  }
+
+  /* Animations personnalisées */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+  }
+}
+
+/* ========== UTILITIES LAYER ========== */
+@layer utilities {
+  /* Focus ring personnalisé pour l'accessibilité */
+  .focus-ring {
+    @apply ring-2 ring-brand-main-orange ring-opacity-30 ring-offset-2;
+  }
+
+  /* Scrollbars personnalisées */
+  .scrollbar-custom {
+    scrollbar-width: thin;
+    scrollbar-color: var(--neutral-400) var(--neutral-100);
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: var(--neutral-100);
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: var(--neutral-400);
+    border-radius: 3px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background: var(--neutral-600);
+  }
+
+  /* Transition utilities */
+  .transition-base {
+    transition: all var(--transition-normal);
+  }
+
+  .transition-fast {
+    transition: all var(--transition-fast);
+  }
+
+  .transition-slow {
+    transition: all var(--transition-slow);
+  }
+
+  /* Shadow utilities */
+  .shadow-menu {
+    box-shadow: var(--shadow-menu);
+  }
+
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+
+  .shadow-focus {
+    box-shadow: var(--shadow-focus);
+  }
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+/* Mobile first approach selon les maquettes Figma */
+
+/* Mobile (320px - 639px) */
+@media (max-width: 639px) {
+  .container {
+    @apply px-4;
+  }
+  
+  .menu-sidebar {
+    @apply transform -translate-x-full lg:translate-x-0 transition-transform duration-300;
+  }
+  
+  .menu-sidebar.open {
+    @apply translate-x-0;
+  }
+
+  /* Header Responsive - Mobile */
+  .header-main {
+    height: 70px !important;
+  }
+
+  .header-container {
+    padding: 12px 16px !important;
+    gap: 0 !important;
+  }
+
+  .header-logo {
+    width: 120px !important;
+    height: auto !important;
+  }
+
+  /* Overlay do Menu Mobile */
+  .header-overlay {
+    display: block !important;
+  }
+
+  /* Hamburger Menu */
+  .header-hamburger {
+    display: flex !important;
+    order: 3;
+  }
+
+  .header-avatar {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 12px !important;
+    order: 2;
+    margin-left: auto;
+    margin-right: 12px;
+  }
+
+  /* Mobile Navigation Menu */
+  .header-nav {
+    position: fixed !important;
+    top: 70px;
+    left: 0;
+    right: 0;
+    width: 100% !important;
+    height: calc(100vh - 70px) !important;
+    background-color: rgba(0, 0, 0, 0.95) !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-top: 40px !important;
+    gap: 16px !important;
+    transform: translateX(-100%);
+    opacity: 0;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    z-index: 40;
+  }
+
+  .header-nav.menu-open {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .header-nav-item {
+    width: calc(100% - 32px) !important;
+    max-width: 400px !important;
+    height: 60px !important;
+    gap: 12px !important;
+    background-color: #FFFFFF !important;
+  }
+
+  .header-nav-item[style*="background-color: rgb(15, 15, 15)"] {
+    background-color: #D3590B !important;
+  }
+
+  .header-nav-text {
+    font-size: 16px !important;
+  }
+
+  /* Prevenir scroll quando menu aberto */
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  /* Projects Page Responsive - Mobile */
+  .projects-main {
+    padding: 24px 16px !important;
+  }
+
+  .projects-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+    margin-bottom: 40px !important;
+  }
+
+  .projects-title {
+    width: 100% !important;
+  }
+
+  .projects-title h1 {
+    font-size: 20px !important;
+  }
+
+  .projects-title p {
+    font-size: 16px !important;
+  }
+
+  .projects-create-btn {
+    width: 100% !important;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .project-card {
+    min-width: 100% !important;
+    padding: 24px 20px !important;
+    gap: 32px !important;
+  }
+
+  /* Account Page Responsive - Mobile */
+  .account-container {
+    padding: 24px 16px !important;
+  }
+
+  .account-card {
+    width: 100% !important;
+    padding: 24px 20px !important;
+    gap: 32px !important;
+  }
+
+  .account-header {
+    gap: 16px !important;
+  }
+
+  .account-header > div {
+    width: 100% !important;
+  }
+
+  .account-form {
+    gap: 32px !important;
+  }
+
+  .account-form-fields {
+    gap: 20px !important;
+  }
+
+  .account-submit-btn {
+    width: 100% !important;
+  }
+
+  /* Project Detail Page Responsive - Mobile */
+  .project-detail-container {
+    padding: 24px 16px !important;
+  }
+
+  .project-detail-header {
+    margin-bottom: 32px !important;
+  }
+
+  .project-detail-title-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .project-detail-title-section {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    width: 100% !important;
+  }
+
+  .project-detail-title-section > a {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .project-detail-title-section h1 {
+    font-size: 20px !important;
+    line-height: 1.4 !important;
+  }
+
+  .project-detail-title-section p {
+    font-size: 14px !important;
+  }
+
+  .project-detail-action-btns {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  .project-detail-action-btns button {
+    width: 100% !important;
+  }
+
+  .project-detail-contributors {
+    padding: 16px 20px !important;
+  }
+
+  .project-detail-contributors > div {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  .project-detail-contributors > div > div:last-child {
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .project-detail-tasks {
+    padding: 24px 16px !important;
+  }
+
+  .project-detail-tasks-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .project-detail-controls {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+
+  .project-detail-controls > div:first-child {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  .project-detail-controls > div:nth-child(2) {
+    width: 100% !important;
+  }
+
+  .project-detail-controls > div:nth-child(3) {
+    width: 100% !important;
+  }
+
+  /* ProjectTaskCard Responsive - Mobile */
+  .project-task-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px !important;
+    gap: 16px !important;
+  }
+
+  .project-task-card-header {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+
+  .project-task-card-content {
+    gap: 16px !important;
+  }
+
+  .project-task-card-content > div:first-child {
+    gap: 12px !important;
+  }
+
+  .project-task-card-content h3 {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+
+  .project-task-card-content p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .project-task-card-meta {
+    width: 100% !important;
+    flex-direction: row !important;
+  }
+
+  .project-task-card-assignees {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .project-task-card-divider {
+    width: 100% !important;
+  }
+
+  .project-task-card-comments-toggle {
+    gap: 12px !important;
+  }
+
+  .project-task-dropdown {
+    width: 275px !important;
+    height: 176px !important;
+    padding: 20px 24px !important;
+    gap: 24px !important;
+  }
+
+  /* EditProjectModal Responsive - Mobile */
+  .edit-project-modal {
+    width: 95% !important;
+    max-width: 340px !important;
+    padding: 24px 20px !important;
+    gap: 20px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .edit-project-modal h2 {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .edit-project-modal > div:nth-child(2) {
+    gap: 20px !important;
+  }
+
+  .edit-project-modal > div:nth-child(2) > div:last-child {
+    gap: 16px !important;
+  }
+
+  .edit-project-modal label {
+    font-size: 13px !important;
+  }
+
+  .edit-project-modal input,
+  .edit-project-modal textarea {
+    font-size: 12px !important;
+    padding: 14px 12px !important;
+  }
+
+  .edit-project-modal textarea {
+    min-height: 50px !important;
+    max-height: 50px !important;
+  }
+
+  .edit-project-modal button[type="button"]:last-child {
+    width: 100% !important;
+    max-width: 180px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  /* EditTaskModal Responsive - Mobile */
+  .edit-task-modal {
+    width: 95% !important;
+    max-width: 340px !important;
+    padding: 24px 20px !important;
+    gap: 20px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .edit-task-modal h2 {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .edit-task-modal > div:first-child {
+    gap: 20px !important;
+  }
+
+  .edit-task-modal > div:first-child > div:last-child {
+    gap: 16px !important;
+  }
+
+  .edit-task-modal label {
+    font-size: 13px !important;
+  }
+
+  .edit-task-modal input,
+  .edit-task-modal textarea,
+  .edit-task-modal select {
+    font-size: 12px !important;
+    padding: 14px 12px !important;
+  }
+
+  .edit-task-modal textarea {
+    min-height: 50px !important;
+    max-height: 50px !important;
+  }
+
+  .edit-task-modal button[type="submit"] {
+    width: 100% !important;
+    max-width: 180px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  .edit-task-status-buttons {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .edit-task-status-buttons button {
+    white-space: nowrap !important;
+    min-width: fit-content !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* CreateProjectModal Responsive - Mobile */
+  .create-project-modal {
+    width: 95% !important;
+    max-width: 340px !important;
+    padding: 24px 20px !important;
+    gap: 20px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .create-project-modal h2 {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .create-project-modal > div:nth-child(2) {
+    gap: 20px !important;
+  }
+
+  .create-project-modal > div:nth-child(2) > div:last-child {
+    gap: 16px !important;
+  }
+
+  .create-project-modal label {
+    font-size: 13px !important;
+  }
+
+  .create-project-modal input,
+  .create-project-modal textarea {
+    font-size: 12px !important;
+    padding: 14px 12px !important;
+  }
+
+  .create-project-modal textarea {
+    min-height: 50px !important;
+    max-height: 50px !important;
+  }
+
+  .create-project-modal button[type="submit"] {
+    width: 100% !important;
+    max-width: 180px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  /* CreateTaskModal Responsive - Mobile */
+  .create-task-modal {
+    width: 95% !important;
+    max-width: 340px !important;
+    padding: 24px 20px !important;
+    gap: 20px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .create-task-modal h2 {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .create-task-modal > div:nth-child(2) {
+    gap: 20px !important;
+  }
+
+  .create-task-modal > div:nth-child(2) > div:last-child {
+    gap: 16px !important;
+  }
+
+  .create-task-modal label {
+    font-size: 13px !important;
+  }
+
+  .create-task-modal input,
+  .create-task-modal textarea {
+    font-size: 12px !important;
+    padding: 14px 12px !important;
+  }
+
+  .create-task-modal textarea {
+    min-height: 50px !important;
+    max-height: 50px !important;
+  }
+
+  .create-task-modal button[type="submit"] {
+    width: 100% !important;
+    max-width: 180px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  .create-task-status-buttons {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .create-task-status-buttons button {
+    white-space: nowrap !important;
+    min-width: fit-content !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* Dashboard Responsive - Mobile */
+  .dashboard-main {
+    padding: 24px 16px !important;
+  }
+
+  .dashboard-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+    margin-bottom: 40px !important;
+  }
+
+  .dashboard-title {
+    width: 100% !important;
+  }
+
+  .dashboard-title h1 {
+    font-size: 20px !important;
+  }
+
+  .dashboard-title p {
+    font-size: 16px !important;
+  }
+
+  .dashboard-create-btn {
+    width: 100% !important;
+  }
+
+  .dashboard-view-toggle {
+    flex-wrap: wrap;
+    gap: 8px !important;
+    margin-bottom: 24px !important;
+  }
+
+  .dashboard-list-view {
+    padding: 24px 16px !important;
+    gap: 24px !important;
+  }
+
+  .dashboard-list-header {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .dashboard-list-title {
+    width: 100% !important;
+  }
+
+  .dashboard-search {
+    width: 100% !important;
+    padding: 16px 20px !important;
+  }
+
+  .dashboard-kanban-view {
+    flex-direction: column !important;
+    gap: 16px !important;
+    overflow-x: visible !important;
+  }
+
+  /* TaskCard Responsive - Mobile */
+  .task-card-horizontal {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+    padding: 20px 16px !important;
+  }
+
+  .task-card-horizontal h3 {
+    font-size: 16px !important;
+  }
+
+  .task-card-horizontal p {
+    font-size: 13px !important;
+  }
+
+  .task-card-actions {
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+
+  .task-card-actions > div:first-child {
+    order: 2;
+  }
+
+  .task-card-actions > button {
+    order: 1;
+    width: auto !important;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  /* KanbanColumn Responsive - Mobile */
+  .kanban-column {
+    width: 100% !important;
+    min-width: 100% !important;
+    padding: 24px 16px !important;
+  }
+
+  /* Kanban Task Card Responsive - Mobile */
+  .kanban-task-card {
+    padding: 20px 16px !important;
+    gap: 24px !important;
+  }
+
+  .kanban-task-card button {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  /* Meta informações mais compactas em mobile */
+  .kanban-task-card h3 {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+
+  .kanban-task-card p {
+    font-size: 13px !important;
+  }
+}
+
+/* Tablet (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .container {
+    @apply px-6;
+  }
+
+  /* Header Responsive - Tablet */
+  .header-main {
+    height: 80px !important;
+  }
+
+  .header-container {
+    padding: 8px 32px !important;
+    gap: 24px !important;
+  }
+
+  .header-logo {
+    width: 140px !important;
+    height: auto !important;
+    flex-shrink: 0;
+  }
+
+  .header-logo img {
+    width: 140px !important;
+    height: auto !important;
+  }
+
+  .header-nav {
+    flex: 1 !important;
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+
+  .header-nav-item {
+    width: 180px !important;
+    height: 64px !important;
+    gap: 12px !important;
+    padding: 8px 12px !important;
+  }
+
+  .header-nav-item img {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .header-nav-text {
+    font-size: 14px !important;
+  }
+
+  .header-avatar {
+    width: 56px !important;
+    height: 56px !important;
+    flex-shrink: 0;
+  }
+
+  /* Projects Page Responsive - Tablet */
+  .projects-main {
+    padding: 40px 32px !important;
+  }
+
+  .projects-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+    margin-bottom: 48px !important;
+  }
+
+  .projects-title {
+    width: 100% !important;
+  }
+
+  .projects-create-btn {
+    width: auto !important;
+    min-width: 181px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  .project-card {
+    min-width: 100% !important;
+    padding: 28px 30px !important;
+    gap: 40px !important;
+  }
+
+  /* Account Page Responsive - Tablet */
+  .account-container {
+    padding: 40px 32px !important;
+  }
+
+  .account-card {
+    width: 100% !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    padding: 32px 40px !important;
+    gap: 36px !important;
+  }
+
+  .account-header {
+    gap: 24px !important;
+  }
+
+  .account-form {
+    gap: 36px !important;
+  }
+
+  .account-form-fields {
+    gap: 22px !important;
+  }
+
+  .account-submit-btn {
+    width: 100% !important;
+    max-width: 300px !important;
+  }
+
+  /* Project Detail Page Responsive - Tablet */
+  .project-detail-container {
+    padding: 40px 32px !important;
+  }
+
+  .project-detail-header {
+    margin-bottom: 48px !important;
+  }
+
+  .project-detail-title-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+  }
+
+  .project-detail-title-section {
+    width: 100% !important;
+  }
+
+  .project-detail-action-btns {
+    flex-direction: row !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .project-detail-action-btns button {
+    width: auto !important;
+    flex: 1;
+    max-width: 200px;
+  }
+
+  .project-detail-contributors {
+    padding: 20px 32px !important;
+  }
+
+  .project-detail-tasks {
+    padding: 32px 32px !important;
+  }
+
+  .project-detail-tasks-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+  }
+
+  .project-detail-controls {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  .project-detail-controls > div:nth-child(3) {
+    width: 100% !important;
+  }
+
+  /* ProjectTaskCard Responsive - Tablet */
+  .project-task-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px 24px !important;
+  }
+
+  .project-task-card-header {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+  }
+
+  .project-task-card-content {
+    gap: 20px !important;
+  }
+
+  .project-task-card-meta {
+    width: 100% !important;
+  }
+
+  .project-task-card-assignees {
+    flex-wrap: wrap !important;
+  }
+
+  .project-task-card-divider {
+    width: 100% !important;
+  }
+
+  /* EditProjectModal Responsive - Tablet */
+  .edit-project-modal {
+    width: 90% !important;
+    max-width: 450px !important;
+    padding: 32px 24px !important;
+    gap: 24px !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+  }
+
+  .edit-project-modal h2 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+
+  .edit-project-modal > div:nth-child(2) {
+    gap: 24px !important;
+  }
+
+  .edit-project-modal > div:nth-child(2) > div:last-child {
+    gap: 18px !important;
+  }
+
+  .edit-project-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  /* EditTaskModal Responsive - Tablet */
+  .edit-task-modal {
+    width: 90% !important;
+    max-width: 450px !important;
+    padding: 32px 24px !important;
+    gap: 24px !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+  }
+
+  .edit-task-modal h2 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+
+  .edit-task-modal > div:first-child {
+    gap: 24px !important;
+  }
+
+  .edit-task-modal > div:first-child > div:last-child {
+    gap: 18px !important;
+  }
+
+  .edit-task-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  .edit-task-status-buttons {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .edit-task-status-buttons button {
+    white-space: nowrap !important;
+    min-width: fit-content !important;
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+  }
+
+  /* CreateProjectModal Responsive - Tablet */
+  .create-project-modal {
+    width: 90% !important;
+    max-width: 450px !important;
+    padding: 32px 24px !important;
+    gap: 24px !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+  }
+
+  .create-project-modal h2 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+
+  .create-project-modal > div:nth-child(2) {
+    gap: 24px !important;
+  }
+
+  .create-project-modal > div:nth-child(2) > div:last-child {
+    gap: 18px !important;
+  }
+
+  .create-project-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  /* CreateTaskModal Responsive - Tablet */
+  .create-task-modal {
+    width: 90% !important;
+    max-width: 450px !important;
+    padding: 32px 24px !important;
+    gap: 24px !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+  }
+
+  .create-task-modal h2 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+
+  .create-task-modal > div:nth-child(2) {
+    gap: 24px !important;
+  }
+
+  .create-task-modal > div:nth-child(2) > div:last-child {
+    gap: 18px !important;
+  }
+
+  .create-task-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  .create-task-status-buttons {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .create-task-status-buttons button {
+    white-space: nowrap !important;
+    min-width: fit-content !important;
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+  }
+
+  /* Dashboard Responsive - Tablet */
+  .dashboard-main {
+    padding: 40px 32px !important;
+  }
+
+  .dashboard-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 24px !important;
+    margin-bottom: 48px !important;
+  }
+
+  .dashboard-title {
+    width: 100% !important;
+  }
+
+  .dashboard-create-btn {
+    width: auto !important;
+    min-width: 181px;
+  }
+
+  .dashboard-list-view {
+    padding: 32px 24px !important;
+  }
+
+  .dashboard-list-header {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .dashboard-list-title {
+    width: 100% !important;
+  }
+
+  .dashboard-search {
+    width: 100% !important;
+    max-width: 400px;
+  }
+
+  .dashboard-kanban-view {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+  }
+
+  /* TaskCard Responsive - Tablet */
+  .task-card-horizontal {
+    gap: 32px !important;
+    padding: 24px !important;
+  }
+
+  .task-card-actions {
+    width: auto !important;
+  }
+
+  /* KanbanColumn Responsive - Tablet */
+  .kanban-column {
+    width: calc(50% - 8px) !important;
+    min-width: 300px !important;
+    padding: 32px 20px !important;
+  }
+
+  /* Kanban Task Card Responsive - Tablet */
+  .kanban-task-card {
+    padding: 24px !important;
+  }
+}
+
+/* Desktop Small (1024px - 1279px) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .container {
+    @apply px-8;
+  }
+
+  /* Header Responsive - Desktop Small */
+  .header-container {
+    padding: 8px 48px !important;
+  }
+
+  .header-nav-item {
+    width: 200px !important;
+  }
+
+  /* Projects Page Responsive - Desktop Small */
+  .projects-main {
+    padding: 50px 48px !important;
+  }
+
+  .projects-header {
+    margin-bottom: 60px !important;
+  }
+
+  .projects-title {
+    width: auto !important;
+    max-width: 450px;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .project-card {
+    min-width: 100% !important;
+    padding: 26px 28px !important;
+    gap: 48px !important;
+  }
+
+  /* Account Page Responsive - Desktop Small */
+  .account-container {
+    padding: 50px 48px !important;
+  }
+
+  .account-card {
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 36px 48px !important;
+  }
+
+  .account-submit-btn {
+    width: auto !important;
+    min-width: 242px !important;
+  }
+
+  /* Project Detail Page Responsive - Desktop Small */
+  .project-detail-container {
+    padding: 50px 48px !important;
+  }
+
+  .project-detail-header {
+    margin-bottom: 56px !important;
+  }
+
+  .project-detail-title-row {
+    align-items: flex-end !important;
+  }
+
+  .project-detail-title-section {
+    flex: 1 !important;
+  }
+
+  .project-detail-title-section h1 {
+    font-size: 22px !important;
+  }
+
+  .project-detail-title-section p {
+    font-size: 16px !important;
+    max-width: 600px !important;
+  }
+
+  .project-detail-action-btns {
+    flex-shrink: 0 !important;
+    gap: 12px !important;
+  }
+
+  .project-detail-action-btns button {
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  .project-detail-action-btns button:first-child {
+    min-width: 141px !important;
+    width: 141px !important;
+  }
+
+  .project-detail-action-btns button:last-child {
+    min-width: 94px !important;
+    width: 94px !important;
+  }
+
+  .project-detail-contributors {
+    padding: 20px 40px !important;
+  }
+
+  .project-detail-tasks {
+    padding: 36px 48px !important;
+  }
+
+  .project-detail-tasks-header {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+  }
+
+  .project-detail-controls {
+    width: auto !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .project-detail-controls > div:nth-child(3) {
+    width: 250px !important;
+  }
+
+  /* ProjectTaskCard Responsive - Desktop Small */
+  .project-task-card {
+    width: 100% !important;
+    max-width: 928px !important;
+    padding: 20px 32px !important;
+  }
+
+  .project-task-card-header {
+    flex-direction: row !important;
+  }
+
+  .project-task-card-content {
+    gap: 24px !important;
+  }
+
+  .project-task-card-divider {
+    width: 100% !important;
+  }
+
+  .project-task-card-meta {
+    width: auto !important;
+  }
+
+  .project-task-card-assignees {
+    flex-wrap: wrap !important;
+  }
+
+  /* EditProjectModal Responsive - Desktop Small */
+  .edit-project-modal {
+    width: 480px !important;
+    padding: 40px 32px !important;
+    gap: 28px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .edit-project-modal h2 {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+
+  .edit-project-modal > div:nth-child(2) {
+    gap: 28px !important;
+  }
+
+  .edit-project-modal > div:nth-child(2) > div:last-child {
+    gap: 20px !important;
+  }
+
+  .edit-project-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  /* EditTaskModal Responsive - Desktop Small */
+  .edit-task-modal {
+    width: 480px !important;
+    padding: 40px 32px !important;
+    gap: 28px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .edit-task-modal h2 {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+
+  .edit-task-modal > div:first-child {
+    gap: 28px !important;
+  }
+
+  .edit-task-modal > div:first-child > div:last-child {
+    gap: 20px !important;
+  }
+
+  .edit-task-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  .edit-task-status-buttons {
+    flex-wrap: nowrap !important;
+  }
+
+  .edit-task-status-buttons button {
+    white-space: nowrap !important;
+    min-width: fit-content !important;
+  }
+
+  /* CreateProjectModal Responsive - Desktop Small */
+  .create-project-modal {
+    width: 480px !important;
+    padding: 40px 32px !important;
+    gap: 28px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .create-project-modal h2 {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+
+  .create-project-modal > div:nth-child(2) {
+    gap: 28px !important;
+  }
+
+  .create-project-modal > div:nth-child(2) > div:last-child {
+    gap: 20px !important;
+  }
+
+  .create-project-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  /* CreateTaskModal Responsive - Desktop Small */
+  .create-task-modal {
+    width: 480px !important;
+    padding: 40px 32px !important;
+    gap: 28px !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+  }
+
+  .create-task-modal h2 {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+
+  .create-task-modal > div:nth-child(2) {
+    gap: 28px !important;
+  }
+
+  .create-task-modal > div:nth-child(2) > div:last-child {
+    gap: 20px !important;
+  }
+
+  .create-task-modal textarea {
+    min-height: 60px !important;
+    max-height: 60px !important;
+  }
+
+  .create-task-status-buttons {
+    flex-wrap: nowrap !important;
+  }
+
+  .create-task-status-buttons button {
+    white-space: nowrap !important;
+    min-width: fit-content !important;
+  }
+
+  /* Dashboard Responsive - Desktop Small */
+  .dashboard-main {
+    padding: 50px 48px !important;
+  }
+
+  .dashboard-header {
+    margin-bottom: 60px !important;
+  }
+
+  .dashboard-title {
+    width: auto !important;
+    max-width: 450px;
+  }
+
+  .dashboard-list-view {
+    padding: 40px 40px !important;
+  }
+
+  .dashboard-search {
+    width: 300px !important;
+  }
+
+  .dashboard-kanban-view {
+    gap: 16px !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    padding-bottom: 16px;
+  }
+
+  /* TaskCard Responsive - Desktop Small */
+  .task-card-horizontal {
+    gap: 32px !important;
+  }
+
+  .task-card-horizontal > div:first-child {
+    max-width: calc(100% - 180px) !important;
+    flex: 1;
+  }
+
+  .task-card-horizontal h3 {
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .task-card-horizontal p {
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* KanbanColumn Responsive - Desktop Small */
+  .kanban-column {
+    width: calc(33.333% - 11px) !important;
+    min-width: 300px !important;
+    max-width: 350px !important;
+  }
+
+  .kanban-task-card {
+    padding: 20px 24px !important;
+    gap: 20px !important;
+  }
+
+  .kanban-task-card > div {
+    gap: 20px !important;
+  }
+
+  .kanban-task-card h3 {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .kanban-task-card p {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .kanban-task-card button {
+    width: 100% !important;
+    min-width: 100% !important;
+    padding: 12px 16px !important;
+    height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  /* Scroll horizontal suave para Kanban */
+  .dashboard-kanban-view {
+    scrollbar-width: thin;
+    scrollbar-color: #D3590B #F3F4F6;
+  }
+
+  .dashboard-kanban-view::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .dashboard-kanban-view::-webkit-scrollbar-track {
+    background: #F3F4F6;
+    border-radius: 4px;
+  }
+
+  .dashboard-kanban-view::-webkit-scrollbar-thumb {
+    background: #D3590B;
+    border-radius: 4px;
+  }
+
+  .dashboard-kanban-view::-webkit-scrollbar-thumb:hover {
+    background: #FF8B42;
+  }
+}
+
+/* Desktop Medium (1280px - 1439px) */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .dashboard-main {
+    padding: 60px 64px !important;
+  }
+
+  .dashboard-header {
+    margin-bottom: 70px !important;
+  }
+
+  .dashboard-kanban-view {
+    gap: 18px !important;
+  }
+
+  /* KanbanColumn Responsive - Desktop Medium */
+  .kanban-column {
+    width: calc(33.333% - 12px) !important;
+    min-width: 380px !important;
+  }
+
+  /* Projects Page Responsive - Desktop Medium */
+  .projects-main {
+    padding: 60px 64px !important;
+  }
+
+  .projects-header {
+    margin-bottom: 70px !important;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)) !important;
+  }
+
+  /* Account Page Responsive - Desktop Medium */
+  .account-container {
+    padding: 60px 64px !important;
+  }
+
+  .account-card {
+    width: 100% !important;
+    max-width: 1000px !important;
+    padding: 40px 56px !important;
+  }
+
+  /* Project Detail Page Responsive - Desktop Medium */
+  .project-detail-container {
+    padding: 60px 64px !important;
+  }
+
+  .project-detail-header {
+    margin-bottom: 64px !important;
+  }
+
+  .project-detail-contributors {
+    padding: 20px 48px !important;
+  }
+
+  .project-detail-tasks {
+    padding: 40px 56px !important;
+  }
+}
+
+/* ========== AUTH PAGES RESPONSIVE ========== */
+
+/* Tablet (640px - 1023px) */
+@media (max-width: 1023px) {
+  /* Auth Container */
+  .min-h-screen > div[style*="width: 562px"] {
+    width: 100% !important;
+    max-width: 500px !important;
+    padding: 40px 60px !important;
+    gap: 80px !important;
+  }
+
+  /* Logo */
+  .min-h-screen > div > div[style*="width: 252.57px"] {
+    width: 180px !important;
+    height: auto !important;
+  }
+
+  /* Form Container */
+  .min-h-screen > div > div[style*="gap: 30px"] {
+    gap: 24px !important;
+  }
+
+  /* Title */
+  .min-h-screen > div > div > h1[style*="font-size: 40px"] {
+    font-size: 32px !important;
+  }
+
+  /* Inputs Container */
+  .min-h-screen > div > div > div > form > div[style*="gap: 29px"] {
+    gap: 20px !important;
+  }
+
+  /* Input Fields */
+  .min-h-screen > div > div > div > form > div > div[style*="gap: 7px"] {
+    gap: 6px !important;
+  }
+
+  /* Input Label */
+  .min-h-screen > div > div > div > form > div > div > label[style*="font-size: 14px"] {
+    font-size: 13px !important;
+  }
+
+  /* Input Wrapper */
+  .min-h-screen > div > div > div > form > div > div > div[style*="padding: 19px 17px"] {
+    padding: 16px 14px !important;
+  }
+
+  /* Submit Button */
+  .min-h-screen > div > div > div > form > button[type="submit"] {
+    padding: 12px 60px !important;
+    height: 46px !important;
+  }
+}
+
+/* Mobile (< 640px) */
+@media (max-width: 639px) {
+  /* Full screen auth */
+  .min-h-screen[style*="background-image"] {
+    background-image: none !important;
+    background-color: #F9FAFB !important;
+  }
+
+  /* Auth Container */
+  .min-h-screen > div[style*="width: 562px"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 32px 24px !important;
+    gap: 60px !important;
+    justify-content: flex-start !important;
+    padding-top: 60px !important;
+  }
+
+  /* Logo */
+  .min-h-screen > div > div[style*="width: 252.57px"] {
+    width: 160px !important;
+    height: auto !important;
+  }
+
+  /* Form Container */
+  .min-h-screen > div > div[style*="gap: 30px"] {
+    gap: 20px !important;
+  }
+
+  /* Title */
+  .min-h-screen > div > div > h1[style*="font-size: 40px"] {
+    font-size: 28px !important;
+  }
+
+  /* Form Wrapper */
+  .min-h-screen > div > div > div[style*="gap: 21px"] {
+    gap: 18px !important;
+  }
+
+  /* Inputs Container */
+  .min-h-screen > div > div > div > form > div[style*="gap: 29px"] {
+    gap: 18px !important;
+  }
+
+  /* Input Fields */
+  .min-h-screen > div > div > div > form > div > div[style*="gap: 7px"] {
+    gap: 5px !important;
+  }
+
+  /* Input Label */
+  .min-h-screen > div > div > div > form > div > div > label[style*="font-size: 14px"] {
+    font-size: 12px !important;
+  }
+
+  /* Input Wrapper */
+  .min-h-screen > div > div > div > form > div > div > div[style*="padding: 19px 17px"] {
+    padding: 14px 12px !important;
+  }
+
+  /* Input Field */
+  .min-h-screen > div > div > div > form > div > div > div > input {
+    font-size: 14px !important;
+  }
+
+  /* Submit Button */
+  .min-h-screen > div > div > div > form > button[type="submit"] {
+    padding: 10px 40px !important;
+    height: 44px !important;
+    width: 100% !important;
+  }
+
+  .min-h-screen > div > div > div > form > button[type="submit"] > span {
+    font-size: 14px !important;
+  }
+
+  /* "Déjà un compte?" Section */
+  .min-h-screen > div > div[style*="Déjà un compte?"],
+  .min-h-screen > div > div:last-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  .min-h-screen > div > div:last-child > span,
+  .min-h-screen > div > div:last-child > a {
+    font-size: 13px !important;
+  }
+}
+
+/* ========== PRINT STYLES ========== */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-block {
+    display: block !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  
+  .card-base {
+    border: 1px solid #000;
+    box-shadow: none;
+  }
+}
